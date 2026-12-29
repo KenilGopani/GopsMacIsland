@@ -4,15 +4,24 @@ GopsMacIsland turns the top edge of your Mac’s main display into a small contr
 
 **Version 1.7.2** · Apple silicon · macOS 14 or later · SwiftUI and AppKit
 
+**[Download GopsMacIsland for Mac (.dmg)](https://github.com/KenilGopani/GopsMacIsland/releases/download/v1.7.2/GopsMacIsland-1.7.2-arm64.dmg)** · [Release notes and checksum](https://github.com/KenilGopani/GopsMacIsland/releases/tag/v1.7.2)
+
 <img src="docs/images/drawer.png" width="542" alt="Focus panel with a 25-minute timer and quick controls for Focus, Privacy, Output and Note">
 
 [Install](#install) · [First launch](#first-launch) · [Features](#features) · [Shortcuts](#shortcuts) · [Privacy](#privacy) · [Updates](#updates) · [Troubleshooting](#troubleshooting)
 
 ## Install
 
-### If you already have GopsMacIsland.app
+### Install from the DMG
 
-Use a copy from a source you trust. Quit any running copy, drag **GopsMacIsland.app** into **Applications**, then double-click it there. This project signs local builds with an ad hoc signature. If macOS blocks a downloaded copy, you can build it locally using the steps below.
+You need a Mac with an Apple chip (M1 or newer) running macOS 14 or later. No Terminal, Xcode or developer tools are needed for this download.
+
+1. [Download the DMG](https://github.com/KenilGopani/GopsMacIsland/releases/download/v1.7.2/GopsMacIsland-1.7.2-arm64.dmg) and double-click it in Downloads.
+2. Quit any running copy of GopsMacIsland. Drag **GopsMacIsland.app** onto the **Applications** shortcut in the disk image.
+3. Eject **GopsMacIsland 1.7.2** in Finder. Open **Applications** and double-click **GopsMacIsland**.
+4. Hover at the top centre of the main screen or press **Control + Option + Space**.
+
+**First launch warning** — This build is ad hoc signed and has not been notarized by Apple. If macOS cannot verify the developer, review [Apple’s guidance](https://support.apple.com/en-us/102445). Only if you trust the download, go to **System Settings → Privacy & Security** after the failed launch and choose **Open Anyway** for GopsMacIsland if offered. Stop if macOS reports malware or a damaged app.
 
 ### If you downloaded the source code
 
@@ -116,7 +125,9 @@ GopsMacIsland runs in the [macOS App Sandbox](sandbox.plist) without network cli
 
 ## Updates
 
-Get the newer source folder and run `./Update.command` from it, or double-click the script in Finder if it’s executable. The script builds and tests the new copy, saves the existing app to `build/previous-<timestamp>.zip` in that folder, quits the old copy, replaces it and relaunches.
+**DMG installs** — Download the new DMG from [GitHub Releases](https://github.com/KenilGopani/GopsMacIsland/releases/latest). Quit the app, repeat the installation steps and choose **Replace** when Finder asks. Keep the old DMG if you want to roll back.
+
+**Source installs** — Get the newer source folder and run `./Update.command` from it, or double-click the script in Finder if it’s executable. The script builds and tests the new copy, saves the existing app to `build/previous-<timestamp>.zip` in that folder, quits the old copy, replaces it and relaunches.
 
 **Save anything temporary first.** Note text and appearance preferences persist. Running timers, clipboard history, shelf references and session-only settings reset when the app quits. The backup contains the app only.
 
